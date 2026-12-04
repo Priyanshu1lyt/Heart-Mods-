@@ -1,43 +1,48 @@
 package com.notheartyt.heartai.mining;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.Comparator;
 import java.util.List;
 
-public class OreRegistry {
+public final class OreRegistry {
 
-    private static final List<Block> ORES = List.of(
-        Blocks.COAL_ORE,
-        Blocks.DEEPSLATE_COAL_ORE,
+    private static final List<Block> BLOCKS =
+        BuiltInRegistries.BLOCK.stream()
+            .filter(block ->
+                block != Blocks.AIR
+                && block != Blocks.CAVE_AIR
+                && block != Blocks.VOID_AIR
+                && block != Blocks.BEDROCK
+                && block != Blocks.BARRIER
+                && block != Blocks.COMMAND_BLOCK
+                && block != Blocks.CHAIN_COMMAND_BLOCK
+                && block != Blocks.REPEATING_COMMAND_BLOCK
+                && block != Blocks.STRUCTURE_BLOCK
+                && block != Blocks.JIGSAW
+                && block != Blocks.STRUCTURE_VOID
+                && block != Blocks.END_PORTAL
+                && block != Blocks.END_GATEWAY
+                && block != Blocks.NETHER_PORTAL
+                && block != Blocks.END_PORTAL_FRAME
+                && block.asItem() != Items.AIR
+            )
+            .sorted(Comparator.comparing(
+                block -> BuiltInRegistries.BLOCK
+                    .getKey(block).toString()
+            ))
+            .toList();
 
-        Blocks.IRON_ORE,
-        Blocks.DEEPSLATE_IRON_ORE,
+    private OreRegistry() {}
 
-        Blocks.COPPER_ORE,
-        Blocks.DEEPSLATE_COPPER_ORE,
+    public static List<Block> getMineableBlocks() {
+        return BLOCKS;
+    }
 
-        Blocks.GOLD_ORE,
-        Blocks.DEEPSLATE_GOLD_ORE,
-
-        Blocks.REDSTONE_ORE,
-        Blocks.DEEPSLATE_REDSTONE_ORE,
-
-        Blocks.LAPIS_ORE,
-        Blocks.DEEPSLATE_LAPIS_ORE,
-
-        Blocks.DIAMOND_ORE,
-        Blocks.DEEPSLATE_DIAMOND_ORE,
-
-        Blocks.EMERALD_ORE,
-        Blocks.DEEPSLATE_EMERALD_ORE,
-
-        Blocks.NETHER_GOLD_ORE,
-        Blocks.NETHER_QUARTZ_ORE,
-        Blocks.ANCIENT_DEBRIS
-    );
-
-    public static List<Block> getOres() {
-        return ORES;
+    public static int getCount() {
+        return BLOCKS.size();
     }
 }
