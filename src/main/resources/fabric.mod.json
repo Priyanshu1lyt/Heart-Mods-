@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "heartai",
+  "version": "${version}",
+  "name": "HeartAI",
+  "description": "Lightweight Minecraft utility and automation mod.",
+  "authors": [
+    "NotHeartYT"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.notheartyt.heartai.HeartAI"
+    ],
+    "client": [
+      "com.notheartyt.heartai.client.HeartAIClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
