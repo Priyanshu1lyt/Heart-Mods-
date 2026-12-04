@@ -1,10 +1,9 @@
 package com.notheartyt.heartai.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.InputConstants.Type;
+import com.notheartyt.heartai.mining.MiningManager;
 
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -17,11 +16,10 @@ public class HeartAIClient implements ClientModInitializer {
 
     private static KeyMapping openMenuKey;
 
-    private static final KeyMapping.Category HEARTAI_CATEGORY =
+    private static final KeyMapping.Category CATEGORY =
         KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath(
-                "heartai",
-                "main"
+                "heartai", "main"
             )
         );
 
@@ -31,9 +29,9 @@ public class HeartAIClient implements ClientModInitializer {
         openMenuKey = KeyBindingHelper.registerKeyBinding(
             new KeyMapping(
                 "key.heartai.open_menu",
-                Type.KEYSYM,
+                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_O,
-                HEARTAI_CATEGORY
+                CATEGORY
             )
         );
 
@@ -45,6 +43,8 @@ public class HeartAIClient implements ClientModInitializer {
                     client.setScreen(new HeartAIMenu());
                 }
             }
+
+            MiningManager.tick(client);
         });
     }
 }
