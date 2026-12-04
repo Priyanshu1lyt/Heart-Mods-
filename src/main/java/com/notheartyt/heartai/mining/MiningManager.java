@@ -16,11 +16,11 @@ public final class MiningManager {
     private static Block selectedBlock;
     private static BlockPos targetPos;
 
-    private static boolean running;
-    private static boolean paused;
+    private static boolean running = false;
+    private static boolean paused = false;
 
     private static String status = "Select a block";
-    private static int cooldown;
+    private static int cooldown = 0;
 
     private MiningManager() {}
 
@@ -28,6 +28,10 @@ public final class MiningManager {
         selectedBlock = block;
         targetPos = null;
         status = "Selected: " + block.getName().getString();
+    }
+
+    public static Block getSelectedBlock() {
+        return selectedBlock;
     }
 
     public static void start() {
@@ -62,6 +66,14 @@ public final class MiningManager {
         }
     }
 
+    public static boolean isRunning() {
+        return running && !paused;
+    }
+
+    public static boolean isPaused() {
+        return paused;
+    }
+
     public static String getStatus() {
         return status;
     }
@@ -77,7 +89,6 @@ public final class MiningManager {
 
         var player = client.player;
 
-        // Automatic hunger management.
         if (player.getFoodData().getFoodLevel() <= 14) {
 
             if (player.isUsingItem()) {
@@ -89,9 +100,12 @@ public final class MiningManager {
 
             if (foodSlot >= 0) {
                 moveToHotbar(client, foodSlot);
+
                 client.gameMode.useItem(
-                    player, InteractionHand.MAIN_HAND
+                    player,
+                    InteractionHand.MAIN_HAND
                 );
+
                 status = "Eating food...";
                 return;
             }
@@ -130,7 +144,8 @@ public final class MiningManager {
             );
 
             client.gameMode.startDestroyBlock(
-                targetPos, Direction.UP
+                targetPos,
+                Direction.UP
             );
 
             status = "Mining block...";
@@ -138,7 +153,8 @@ public final class MiningManager {
         }
 
         client.gameMode.continueDestroyBlock(
-            targetPos, Direction.UP
+            targetPos,
+            Direction.UP
         );
     }
 
