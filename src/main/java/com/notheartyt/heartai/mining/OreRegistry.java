@@ -12,6 +12,7 @@ public final class OreRegistry {
 
     private static final List<Block> BLOCKS =
         BuiltInRegistries.BLOCK.stream()
+
             .filter(block ->
                 block != Blocks.AIR
                 && block != Blocks.CAVE_AIR
@@ -30,19 +31,29 @@ public final class OreRegistry {
                 && block != Blocks.END_PORTAL_FRAME
                 && block.asItem() != Items.AIR
             )
+
             .sorted(Comparator.comparing(
                 block -> BuiltInRegistries.BLOCK
                     .getKey(block).toString()
             ))
+
             .toList();
 
-    private OreRegistry() {}
+    private OreRegistry() {
+    }
 
+    // New mining catalogue
     public static List<Block> getMineableBlocks() {
         return BLOCKS;
     }
 
+    // Total block count
     public static int getCount() {
         return BLOCKS.size();
+    }
+
+    // Old menu compatibility
+    public static List<Block> getOres() {
+        return getMineableBlocks();
     }
 }
